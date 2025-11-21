@@ -601,7 +601,6 @@ header a {
   object-fit: cover;
   margin-top: 10px;
 }
-
 /* con03 */
 .con03 {
   width: 100%;
@@ -611,7 +610,6 @@ header a {
   overflow: hidden;
 }
 
-/* 별이 반짝이는 캔버스 */
 #starCanvas {
   position: absolute;
   top: 0;
@@ -622,7 +620,6 @@ header a {
   z-index: 1;
 }
 
-/* 유성 효과 */
 .shooting-star {
   position: absolute;
   width: 2px;
@@ -661,7 +658,6 @@ header a {
   transform-origin: right;
 }
 
-/* 떠다니는 반짝이 */
 .sparkle {
   position: absolute;
   width: 4px;
@@ -696,7 +692,6 @@ header a {
   z-index: 3;
 }
 
-/* left */
 .con03 .leftlogo {
   width: 35%;
   position: sticky;
@@ -748,16 +743,14 @@ header a {
   }
 }
 
-/* right */
-
 .con03 ul {
   width: 50%;
   height: 100vh;
   overflow-y: auto;
   padding: 40px 20px;
+  box-sizing: border-box;
 }
 
-/* 스크롤바 */
 .con03 ul::-webkit-scrollbar {
   display: none;
 }
@@ -769,7 +762,13 @@ header a {
   overflow: hidden;
   background: #fff;
   color: #000;
-  opacity: 1;
+  will-change: transform;
+}
+
+.con03 li .imgBox {
+  position: relative;
+  overflow: hidden;
+  background: #000;
 }
 
 .con03 li .imgBox::after {
@@ -788,18 +787,14 @@ header a {
   transition: left 0.5s;
 }
 
-.con03 li .imgBox {
-  position: relative;
-  overflow: hidden;
-}
 .con03 li .imgBox img {
   width: 100%;
   height: 400px;
   object-fit: cover;
   display: block;
+  backface-visibility: hidden;
 }
 
-/* 텍스트 */
 .con03 li .txt {
   padding: 25px;
   background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
@@ -828,31 +823,63 @@ header a {
   border-top: 1px solid rgba(9, 37, 92, 0.2);
 }
 
-/* 반응형 */
+/* 모바일 반응형 */
 @media (max-width: 768px) {
+  .con03 {
+    min-height: auto;
+    height: auto;
+  }
+
   .con03 .wrap {
     flex-direction: column;
   }
+
   .con03 .leftlogo {
     width: 100%;
-    height: auto;
-    padding: 40px 20px;
+    height: 40vh;
     position: relative;
+    padding: 40px 20px;
   }
+
+  .con03 .leftlogo img {
+    max-width: 250px;
+  }
+
+  .con03 .leftlogo h3 {
+    font-size: 2rem;
+  }
+
   .con03 ul {
     width: 100%;
-  }
-  .con03 .wrap {
-    flex-direction: column;
-  }
-  .con03 .leftlogo {
-    width: 100%;
     height: auto;
-    padding: 40px 20px;
-    position: relative;
+    overflow-y: visible;
+    padding: 20px;
   }
-  .con03 ul {
-    width: 100%;
+
+  .con03 li {
+    margin-bottom: 30px;
+  }
+
+  .con03 li .imgBox img {
+    height: 250px;
+  }
+
+  .con03 li .txt {
+    padding: 20px;
+  }
+
+  .con03 li .txt h3 {
+    font-size: 20px;
+  }
+
+  .con03 li .txt p {
+    font-size: 14px;
+  }
+
+  /* 모바일에서 애니메이션 줄이기 */
+  .sparkle,
+  .shooting-star {
+    display: none;
   }
 }
 /* con04 */

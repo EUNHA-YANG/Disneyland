@@ -123,189 +123,173 @@ $(window).on("resize", function () {
   setupSlider();
   updateSlider02();
 });
+
 // con03
 
+// con03 - 모바일/데스크탑 분기 처리
 $(document).ready(function () {
-  // 캔버스 설정
-  const canvas = document.getElementById("starCanvas");
-  const ctx = canvas.getContext("2d");
+  const isMobile = window.innerWidth <= 768;
 
-  canvas.width = window.innerWidth;
-  canvas.height = document.querySelector(".con03").offsetHeight;
+  if (!isMobile) {
+    // 데스크탑/태블릿만 캔버스 효과 적용
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
 
-  // 별 배열
-  const stars = [];
-  const starCount = 200;
+    canvas.width = window.innerWidth;
+    canvas.height = document.querySelector(".con03").offsetHeight;
 
-  // 별 클래스
-  class Star {
-    constructor() {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.radius = Math.random() * 2;
-      this.opacity = Math.random();
-      this.twinkleSpeed = Math.random() * 0.02 + 0.01;
-      this.twinkleDirection = Math.random() > 0.5 ? 1 : -1;
-    }
+    const stars = [];
+    const starCount = 150;
 
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = "white";
-      ctx.fill();
-    }
+    class Star {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 2;
+        this.opacity = Math.random();
+        this.twinkleSpeed = Math.random() * 0.02 + 0.01;
+        this.twinkleDirection = Math.random() > 0.5 ? 1 : -1;
+      }
 
-    update() {
-      this.opacity += this.twinkleSpeed * this.twinkleDirection;
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "white";
+        ctx.fill();
+      }
 
-      if (this.opacity >= 1 || this.opacity <= 0.2) {
-        this.twinkleDirection *= -1;
+      update() {
+        this.opacity += this.twinkleSpeed * this.twinkleDirection;
+        if (this.opacity >= 1 || this.opacity <= 0.2) {
+          this.twinkleDirection *= -1;
+        }
       }
     }
-  }
 
-  // 별 생성
-  for (let i = 0; i < starCount; i++) {
-    stars.push(new Star());
-  }
-
-  // 애니메이션 루프
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    stars.forEach((star) => {
-      star.update();
-      star.draw();
-    });
-
-    requestAnimationFrame(animate);
-  }
-
-  animate();
-
-  // 유성 생성
-  function createShootingStar() {
-    const shootingStar = $('<div class="shooting-star"></div>');
-    shootingStar.css({
-      top: Math.random() * 50 + "%",
-      left: Math.random() * 50 + 50 + "%",
-    });
-    $(".con03").append(shootingStar);
-
-    setTimeout(() => {
-      shootingStar.remove();
-    }, 2000);
-  }
-
-  // 주기적으로 유성 생성
-  setInterval(createShootingStar, 3000);
-
-  // 반짝이 생성
-  function createSparkles() {
-    for (let i = 0; i < 30; i++) {
-      const sparkle = $('<div class="sparkle"></div>');
-      sparkle.css({
-        top: Math.random() * 100 + "%",
-        left: Math.random() * 100 + "%",
-        animationDelay: Math.random() * 4 + "s",
-        animationDuration: Math.random() * 3 + 3 + "s",
-      });
-      $(".con03").append(sparkle);
+    for (let i = 0; i < starCount; i++) {
+      stars.push(new Star());
     }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach((star) => {
+        star.update();
+        star.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // 유성 효과
+    function createShootingStar() {
+      const shootingStar = $('<div class="shooting-star"></div>');
+      shootingStar.css({
+        top: Math.random() * 50 + "%",
+        left: Math.random() * 50 + 50 + "%",
+      });
+      $(".con03").append(shootingStar);
+      setTimeout(() => shootingStar.remove(), 2000);
+    }
+    setInterval(createShootingStar, 3000);
+
+    // 반짝이 효과
+    function createSparkles() {
+      for (let i = 0; i < 20; i++) {
+        const sparkle = $('<div class="sparkle"></div>');
+        sparkle.css({
+          top: Math.random() * 100 + "%",
+          left: Math.random() * 100 + "%",
+          animationDelay: Math.random() * 4 + "s",
+          animationDuration: Math.random() * 3 + 3 + "s",
+        });
+        $(".con03").append(sparkle);
+      }
+    }
+    createSparkles();
   }
 
-  createSparkles();
-
-  // ===== GSAP ScrollTrigger 설정 =====
-
+  // GSAP ScrollTrigger - 모바일/데스크탑 공통
   const rightList = $(".con03 ul")[0];
-  const scrollHeight = rightList.scrollHeight - rightList.clientHeight;
 
-  // con03 섹션을 고정
-  ScrollTrigger.create({
-    trigger: ".con03",
-    start: "top top",
-    end: () => `+=${scrollHeight}`,
-    pin: true,
-    pinSpacing: true,
-    scrub: true,
-    onUpdate: (self) => {
-      const scrollAmount = self.progress * scrollHeight;
-      rightList.scrollTop = scrollAmount;
-    },
-    onLeave: () => {
-      ScrollTrigger.refresh(); //
-    },
-  });
-
-  // li 순차적나타나기
-  gsap.utils.toArray(".con03 li").forEach((li, index) => {
-    gsap.from(li, {
-      scrollTrigger: {
-        trigger: li,
-        containerAnimation: null,
-        start: "top bottom-=100",
-        toggleActions: "play none none reverse",
-      },
-      x: 50,
-      opacity: 0,
-      duration: 0.6,
-      ease: "power2.out",
-      delay: index * 0.1,
+  if (isMobile) {
+    // 모바일: 일반 스크롤
+    gsap.utils.toArray(".con03 li").forEach((li, index) => {
+      gsap.from(li, {
+        scrollTrigger: {
+          trigger: li,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        ease: "power2.out",
+      });
     });
-  });
+  } else {
+    // 데스크탑: 스크롤 트리거
+    const scrollHeight = rightList.scrollHeight - rightList.clientHeight;
 
-  // li hover 효과 (GSAP 사용)
+    ScrollTrigger.create({
+      trigger: ".con03",
+      start: "top top",
+      end: () => `+=${scrollHeight + 500}`,
+      pin: true,
+      pinSpacing: true,
+      scrub: 1,
+      onUpdate: (self) => {
+        const scrollAmount = self.progress * scrollHeight;
+        rightList.scrollTop = scrollAmount;
+      },
+    });
+
+    gsap.utils.toArray(".con03 li").forEach((li, index) => {
+      gsap.from(li, {
+        scrollTrigger: {
+          trigger: li,
+          containerAnimation: null,
+          start: "top bottom-=100",
+          toggleActions: "play none none reverse",
+        },
+        x: 50,
+        opacity: 0,
+        duration: 0.6,
+        ease: "power2.out",
+        delay: index * 0.1,
+      });
+    });
+  }
+
+  // hover 효과
   $(".con03 li").each(function () {
     const $li = $(this);
     const $img = $li.find(".imgBox img");
-    const $imgBox = $li.find(".imgBox");
 
     $li.on("mouseenter", function () {
-      gsap.to(this, {
-        y: -10,
-        scale: 1.02,
-        duration: 0.3,
-        ease: "power2.out",
-      });
-
-      gsap.to($img, {
-        scale: 1.1,
-        duration: 0.5,
-        ease: "power2.out",
-      });
-
-      // 이미지 빛 효과
-      gsap.to($imgBox.find("::after"), {
-        left: "100%",
-        duration: 0.5,
-        ease: "power2.out",
-      });
+      gsap.to(this, { y: -10, scale: 1.02, duration: 0.3, ease: "power2.out" });
+      gsap.to($img, { scale: 1.1, duration: 0.5, ease: "power2.out" });
     });
 
     $li.on("mouseleave", function () {
-      gsap.to(this, {
-        y: 0,
-        scale: 1,
-        duration: 0.3,
-        ease: "power2.out",
-      });
-
-      gsap.to($img, {
-        scale: 1,
-        duration: 0.5,
-        ease: "power2.out",
-      });
+      gsap.to(this, { y: 0, scale: 1, duration: 0.3, ease: "power2.out" });
+      gsap.to($img, { scale: 1, duration: 0.5, ease: "power2.out" });
     });
   });
 
   // 리사이즈 대응
+  let resizeTimer;
   window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = document.querySelector(".con03").offsetHeight;
-    ScrollTrigger.refresh();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!isMobile && canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = document.querySelector(".con03").offsetHeight;
+      }
+      ScrollTrigger.refresh();
+    }, 250);
   });
 });
 
